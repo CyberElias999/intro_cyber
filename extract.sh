@@ -1,3 +1,4 @@
+#!/bin/bash
 
 # This script takes an archive or compressed file and a hash file as input.
 # It decompresses/extracts the archive based on its extension. 
@@ -24,22 +25,23 @@ if [[ "$ARCHIVE" == *.gz ]]; then
 elif [[ "$ARCHIVE" == *.xz ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING XZ
     echo "decompressing with xz"
-
+    unxz "$ARCHIVE"
 elif [[ "$ARCHIVE" == *.bz2 ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING BZIP2
     echo "decompressing with bzip2"
-
+    bunzip2 "$ARCHIVE"
 elif [[ "$ARCHIVE" == *.zip ]]; then
     # TODO: DECOMPRESS $ARCHIVE USING ZIP
     echo "decompressing with zip"
-
+    unzip "$ARCHIVE"
 elif [[ "$ARCHIVE" == *.tar ]]; then
     # TODO: EXTRACT $ARCHIVE USING TAR WITH DECOMPRESSION
     echo "decompressing with tar"
-
+    tar -xf "$ARCHIVE"
 else
     echo "ERROR: invalid archive format: $ARCHIVE"
     exit 1
 fi
 
 # TODO: COMPUTE THE MD5SUM HASH OF $FILE AND COMPARE IT TO HASH
+ md5sum -c "$HASH"

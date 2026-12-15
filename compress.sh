@@ -17,31 +17,31 @@ if [[ ! -f $FILE ]]; then
 fi
 
 # TODO: COMPUTE THE MD5SUM HASH OF $FILE and store the output in $HASH
-
+         md5sum "$FILE" > "$HASH
 
 if [[ "$COMPRESSION" == GZIP ]]; then
     # TODO: COMPRESS $FILE USING GZIP
     echo "compressing with gzip"
-    gzip $FILE
+    gzip "$FILE"
 elif [[ "$COMPRESSION" == XZ ]]; then
     # TODO: COMPRESS $FILE USING XZ
     echo "compressing with xz"
-
+    xz "$FILE"
 elif [[ "$COMPRESSION" == BZIP2 ]]; then
     # TODO: COMPRESS $FILE USING BZIP2
     echo "compressing with bzip2"
-
+    bzip2 "$FILE"
 elif [[ "$COMPRESSION" == ZIP ]]; then
     # TODO: COMPRESS $FILE to $ZIP USING ZIP
     echo "compressing with zip"
-
+   zip "$ZIP" "$FILE"
+   rm "$FILE"
 elif [[ "$COMPRESSION" == TAR ]]; then
     # TODO: COMPRESS $FILE to $ARCHIVE USING TAR
     echo "compressing with tar"
-
+    tar -czf "$ARCHIVE" "$FILE"
+    rm "$FILE"
 else
     echo "ERROR: invalid compression format: $COMPRESSION"
     exit 1
 fi
-
-# TODO: COMPUTE THE MD5SUM HASH OF $FILE AND COMPARE IT TO HASH
